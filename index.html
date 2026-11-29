@@ -227,6 +227,10 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
 .pick{display:block;text-align:center;border:1.5px dashed var(--accent);border-radius:12px;padding:14px;margin:10px 0;color:var(--accent);font-weight:700;cursor:pointer}
 #w-prev{display:block;max-width:100%;max-height:260px;margin:10px auto;border-radius:12px;object-fit:contain}
 #w-prev[hidden]{display:none}
+.ch-ft{display:block;flex:0 0 auto;margin:0 12px 12px;padding:13px}
+.rv dd{word-break:normal;overflow-wrap:break-word}
+.wrap{padding-bottom:90px}
+.chat{padding:0;border-top:1px solid #CFC7AD}
 </style>
 </head>
 <body>
@@ -260,9 +264,9 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
           <label for="cur">العملة</label>
           <div class="row">
             <select id="cur" aria-label="العملة">
+              <option value="USD">دولار USD</option>
               <option value="ILS">شيقل ILS</option>
               <option value="JOD">دينار JOD</option>
-              <option value="USD">دولار USD</option>
               <option value="EGP">جنيه EGP</option>
               <option value="SAR">ريال SAR</option>
               
@@ -290,7 +294,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       <h2>استلم بالطريقة المعتادة في بلدك.</h2>
       <p class="sub">نعرض لك طرق الاستلام المتاحة في دولتك فقط، محفظة أو بنكًا.</p>
       <div class="chips">
-        <span>Jawwal Pay</span><span>Bank of Palestine</span><span>CliQ</span><span>InstaPay</span><span>Vodafone Cash</span><span>STC Pay</span><span>Wise</span>
+        <span>Jawwal Pay</span><span>Bank of Palestine</span><span>CliQ</span><span>InstaPay</span><span>Vodafone Cash</span><span>STC Pay</span><span>Wise</span><span>PayPal</span><span>Western Union</span>
       </div>
     </section>
 
@@ -393,10 +397,13 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
 (function(){
   var $=function(i){return document.getElementById(i)};
   // أسعار تجريبية: يجب ربطها بمزود أسعار حقيقي من الخادم
-  var RATES={ILS:3.33,JOD:0.71,USD:1,EGP:51,SAR:3.75}, FEE=0.005, MIN=100, MAX=5000;
+  var RATES={USD:1,ILS:3.33,JOD:0.71,EGP:51,SAR:3.75}, FEE=0.005, MIN=100, MAX=5000;
   var NAMES={ILS:"شيقل ILS",JOD:"دينار JOD",USD:"دولار USD",EGP:"جنيه EGP",SAR:"ريال SAR"};
+  var CC={USD:"+",ILS:"+970",JOD:"+962",EGP:"+20",SAR:"+966"};
+  var CCL=[["فلسطين","+970"],["الأردن","+962"],["مصر","+20"],["السعودية","+966"],["الإمارات","+971"],["الكويت","+965"],["قطر","+974"],["البحرين","+973"],["عُمان","+968"],["العراق","+964"],["سوريا","+963"],["لبنان","+961"],["اليمن","+967"],["ليبيا","+218"],["تونس","+216"],["الجزائر","+213"],["المغرب","+212"],["السودان","+249"],["إسرائيل","+972"],["تركيا","+90"],["أمريكا","+1"],["كندا","+1"],["بريطانيا","+44"],["ألمانيا","+49"],["فرنسا","+33"],["إيطاليا","+39"],["إسبانيا","+34"],["هولندا","+31"],["بلجيكا","+32"],["سويسرا","+41"],["النمسا","+43"],["السويد","+46"],["النرويج","+47"],["الدنمارك","+45"],["اليونان","+30"],["قبرص","+357"],["أستراليا","+61"],["ماليزيا","+60"],["إندونيسيا","+62"],["الهند","+91"],["باكستان","+92"],["الصين","+86"],["روسيا","+7"],["أوكرانيا","+380"],["البرازيل","+55"],["المكسيك","+52"],["الأرجنتين","+54"],["جنوب أفريقيا","+27"],["نيجيريا","+234"],["كينيا","+254"]];
+  function ccOptions(){return CCL.map(function(c){return '<option value="'+c[1]+'">'+c[0]+'</option>'}).join("")}
   var BANK="تحويل بنكي";
-  var METHODS={ILS:["Jawwal Pay","Bank of Palestine",BANK],JOD:["CliQ",BANK],USD:["Wise","Bank of Palestine",BANK],EGP:["InstaPay","Vodafone Cash",BANK],SAR:["STC Pay",BANK]};
+  var METHODS={ILS:["Jawwal Pay","Bank of Palestine",BANK],JOD:["CliQ",BANK],USD:["Wise","PayPal","Western Union",BANK],EGP:["InstaPay","Vodafone Cash",BANK],SAR:["STC Pay",BANK]};
   var ADDR={TRC20:"TMUSZ7z9azmDvBqnGNawdAbu59FRzKyT2t",ERC20:"0xacd876e683011cab3bb069f1e02b64cb5271d7e2",BEP20:"0xacd876e683011cab3bb069f1e02b64cb5271d7e2"};
   var NETN={TRC20:"Tron",ERC20:"Ethereum",BEP20:"BNB Smart Chain"};
   var TITLES=["العملية والمبلغ","الشبكة","الاستلام أو الدفع","المراجعة"];
@@ -407,7 +414,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
   function sell(){return S.mode==="sell"}
   function rate(){var r=RATES[S.cur];return sell()?r*(1-FEE):r*(1+FEE)}
   function init(fromLanding){
-    S={mode:"sell",amt:0,cur:"ILS",net:"TRC20",method:"",name:"",acct:"",wallet:""};
+    S={mode:"sell",amt:0,cur:"USD",cc:"+",net:"TRC20",method:"",name:"",acct:"",wallet:""};
     if(fromLanding){
       S.mode=$("t-buy").getAttribute("aria-selected")==="true"?"buy":"sell";
       S.amt=parseFloat(String($("amt").value).replace(/,/g,""))||0;
@@ -415,10 +422,13 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       var p=document.querySelector('#nets [aria-pressed="true"]'); if(p)S.net=p.dataset.n;
     }
     if(!RATES[S.cur])S.cur="ILS";
+    S.cc=CC[S.cur]||"+";
     step=1;
   }
-  function waNum(){return String(S.wa||"").replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\s\-()]/g,"")}
-  function waOK(){return /^\+?\d{7,15}$/.test(waNum())}
+  function dg(x){return String(x||"").replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/\D/g,"")}
+  function waParts(){return [dg(S.cc===undefined?"970":S.cc),dg(S.wa).replace(/^0+/,"")]}
+  function waNum(){var p=waParts();return p[0]&&p[1]?"+"+p[0]+p[1]:""}
+  function waOK(){var p=waParts();return p[0].length>=1&&p[0].length<=4&&p[1].length>=6&&p[0].length+p[1].length<=15}
   function walletOK(){
     var w=S.wallet;
     return S.net==="TRC20"?/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(w):/^0x[0-9a-fA-F]{40}$/.test(w);
@@ -430,7 +440,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       if(S.name.trim().length<2)return "اكتب الاسم الكامل.";
       if(sell()){ if(S.acct.trim().length<4)return "اكتب رقم الحساب أو المحفظة."; }
       else if(!walletOK())return "عنوان المحفظة لا يطابق شبكة "+S.net+".";
-      if(!waOK())return "اكتب رقم واتساب صحيح.";
+      if(!waOK())return "اكتب رمز الدولة ورقم واتساب صحيح.";
     }
     return "";
   }
@@ -457,7 +467,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
   var TG="https://t.me/FluxPay1";
   var ORDER_URL=/github\.io$/.test(location.hostname)?"https://kkgxkh4ptgsy.ample.run":"";
   function doneHtml(){
-    if(S.delivered) return '<h2>تم استلام طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()+'<div class="msg" style="margin-top:12px;background:#DDEFE3;color:#0F5A43">سيتم تأكيد طلبك خلال ساعة.</div><div class="wnav" style="margin-top:14px"><button type="button" class="ghost" data-act="again">طلب جديد</button></div>';
+    if(S.delivered) return '<h2>تم استلام طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()+'<div class="msg" style="margin-top:12px;background:#DDEFE3;color:#0F5A43">سيتم تأكيد طلبك خلال ساعة.</div><div class="wnav" style="margin-top:14px"><a class="ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">التواصل مع الدعم</a></div><div class="wnav" style="margin-top:8px"><button type="button" class="ghost" data-act="again" style="flex:1">طلب جديد</button></div>';
     var h='<h2>تم تسجيل طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()
      +'<div class="addr"><b>أرسل '+fmt(S.amt)+' USDT على شبكة '+S.net+' إلى:</b><code>'+ADDR[S.net]+'</code><button type="button" data-act="copy">نسخ العنوان</button><small>أرسل على الشبكة المحددة فقط. الإرسال على شبكة مختلفة قد يؤدي إلى فقدان المبلغ.</small></div>'
      +'<div class="msg" style="margin-top:12px">بعد تحويل المبلغ، سيتم تأكيد طلبك خلال ساعة.</div>';
@@ -466,7 +476,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     }else{
       h+='<div class="proof"><b>صورة الإرسال</b><p class="s">أرفق لقطة شاشة التحويل من محفظتك أو منصتك.</p><label class="pick" for="w-proof">اختر صورة</label><input id="w-proof" type="file" accept="image/*" hidden><img id="w-prev" alt="صورة الإرسال" hidden><p class="s" id="w-pn"></p><button type="button" class="cta" data-act="tg">إرسال الطلب وصورة الإرسال</button><p class="s" style="margin-top:8px">إذا تعذّر الإرسال، ننسخ لك تفاصيل الطلب وتفتح محادثة تيليجرام لتلصقها وتُرفق الصورة.</p></div>';
     }
-    return h+'<div class="wnav" style="margin-top:14px"><a class="ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">تيليجرام</a><button type="button" class="ghost" data-act="again">طلب جديد</button></div>';
+    return h+'<div class="wnav" style="margin-top:14px"><a class="ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">التواصل مع الدعم</a></div>';
   }
   async function tg(){
     var text=summaryText(), n=$("w-pn");
@@ -518,7 +528,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       }else{
         h+='<div class="field"><label for="w-wallet">عنوان محفظة USDT على شبكة '+S.net+'</label><input id="w-wallet" type="text" style="font-size:15px" placeholder="'+(S.net==="TRC20"?'T…':'0x…')+'" value="'+esc(S.wallet).replace(/"/g,"&quot;")+'"></div>';
       }
-      h+='<div class="field"><label for="w-wa">اكتب رقم واتساب الخاص بك</label><input id="w-wa" type="tel" inputmode="tel" autocomplete="tel" style="font-size:17px" placeholder="رقم الواتساب" value="'+esc(S.wa||"").replace(/"/g,"&quot;")+'"></div>';
+      h+='<div class="field"><label for="w-wa">اكتب رقم واتساب الخاص بك</label><div class="row"><input id="w-cc" list="w-ccs" autocomplete="off" type="tel" inputmode="tel" aria-label="رمز الدولة" style="font-size:17px;width:104px;flex:0 0 104px;text-align:center" value="'+esc(S.cc||"+").replace(/"/g,"&quot;")+'"><input id="w-wa" type="tel" inputmode="tel" autocomplete="tel" style="font-size:17px" placeholder="رقم الواتساب" value="'+esc(S.wa||"").replace(/"/g,"&quot;")+'"></div><datalist id="w-ccs">'+ccOptions()+'</datalist><p class="meta" style="margin:6px 0 0">اختر رمز دولتك من القائمة أو اكتبه، ثم رقمك</p></div>';
       h+=nav(true,'متابعة','next');
     }else if(step===4){
       h+='<h2>ملخص الطلب</h2><dl class="rv">'
@@ -582,10 +592,11 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     else if(t.id==="w-name")S.name=t.value;
     else if(t.id==="w-acct")S.acct=t.value;
     else if(t.id==="w-wa")S.wa=t.value;
+    else if(t.id==="w-cc")S.cc=t.value;
     else if(t.id==="w-wallet")S.wallet=t.value.trim();
   });
   $("wiz").addEventListener("change",function(e){
-    if(e.target.id==="w-cur"){S.cur=e.target.value;S.method="";upd()}
+    if(e.target.id==="w-cur"){S.cur=e.target.value;S.method="";S.cc=CC[S.cur]||"+";upd()}
   });
   $("go").onclick=function(){init(true);location.hash="trade"};
   window.addEventListener("hashchange",route);
@@ -604,6 +615,7 @@ box.appendChild(e)}})();
 <section class="chat" id="chat" hidden aria-label="الدعم الفني">
   <div class="ch-h"><span>الدعم الفني</span><button type="button" id="ch-x" aria-label="إغلاق">×</button></div>
   <div class="ch-b" id="ch-b"></div>
+  <a class="ct ch-ft" href="https://t.me/FluxPay1" target="_blank" rel="noopener noreferrer">التواصل مع الدعم</a>
 </section>
 <script>
 (function(){
@@ -615,7 +627,7 @@ box.appendChild(e)}})();
     {q:"كيف أبيع USDT؟",a:"1. اكتب مبلغ USDT واختر عملتك.\n2. اختر الشبكة.\n3. اختر المحفظة واكتب اسمك ورقم حسابك.\n4. راجع الطلب ثم أرسل USDT إلى العنوان الظاهر، وبعدها نحوّل لك المال."},
     {q:"أي شبكة أختار؟",a:"اختر الشبكة التي تدعمها محفظتك: TRC20 (Tron، العنوان يبدأ بـ T)، أو ERC20 (Ethereum)، أو BEP20 (BNB Smart Chain)، وعنوانهما يبدأ بـ 0x. يجب أن تطابق الشبكة التي ترسل منها الشبكة المختارة في الطلب."},
     {q:"ما الحد الأدنى والأقصى للطلب؟",a:"من 100 إلى 5000 USDT للطلب الواحد."},
-    {q:"ما طرق الاستلام المتاحة؟",a:"شيقل: Jawwal Pay أو Bank of Palestine. دينار: CliQ. دولار: Wise أو Bank of Palestine. جنيه: InstaPay أو Vodafone Cash. ريال: STC Pay. وتحويل بنكي لكل العملات."},
+    {q:"ما طرق الاستلام المتاحة؟",a:"شيقل: Jawwal Pay أو Bank of Palestine. دينار: CliQ. دولار: Wise أو PayPal أو Western Union. جنيه: InstaPay أو Vodafone Cash. ريال: STC Pay. وتحويل بنكي لكل العملات."},
     {q:"كم تستغرق عملية التحويل؟",a:"تختلف المدة حسب طريقة الاستلام التي تختارها. لتأكيد مدة طلبك تواصل مع فريق الدعم."},
     {q:"هل يمكن إلغاء الطلب؟",a:"نعم، قبل إرسال USDT. بعد الإرسال لا يمكن التراجع عن تحويل البلوكتشين."},
     {q:"أرسلت على شبكة خاطئة، ماذا أفعل؟",a:"تواصل مع فريق الدعم فورًا مع رقم الطلب ومعرّف التحويل (TXID). قد لا يكون استرجاع المبلغ ممكنًا في كل الحالات، لذلك تأكد من الشبكة والعنوان قبل الإرسال."},
