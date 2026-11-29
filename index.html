@@ -417,6 +417,8 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     if(!RATES[S.cur])S.cur="ILS";
     step=1;
   }
+  function waNum(){return String(S.wa||"").replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\s\-()]/g,"")}
+  function waOK(){return /^\+?\d{7,15}$/.test(waNum())}
   function walletOK(){
     var w=S.wallet;
     return S.net==="TRC20"?/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(w):/^0x[0-9a-fA-F]{40}$/.test(w);
@@ -428,6 +430,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       if(S.name.trim().length<2)return "اكتب الاسم الكامل.";
       if(sell()){ if(S.acct.trim().length<4)return "اكتب رقم الحساب أو المحفظة."; }
       else if(!walletOK())return "عنوان المحفظة لا يطابق شبكة "+S.net+".";
+      if(!waOK())return "اكتب رقم واتساب صحيح.";
     }
     return "";
   }
@@ -446,14 +449,15 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     return '<p class="msg" id="w-err" hidden></p><div class="wnav">'+(back?'<button type="button" class="ghost" data-act="back">رجوع</button>':'')+'<button type="button" class="cta" data-act="'+act+'">'+label+'</button></div>';
   }
   function summaryHtml(){
-    return '<dl class="rv">'+row("العملية","بيع USDT")+row("تبيع",fmt(S.amt)+" USDT",1)+row("الشبكة",S.net,1)+row("السعر","1 USDT = "+rate().toFixed(4)+" "+S.cur,1)+row("العمولة (ضمن السعر)","0.5%")+row("رسوم الشبكة","تُحدَّد عند التنفيذ")+row("طريقة الاستلام",S.method)+row("الاسم",S.name)+row("حساب الاستلام",S.acct,1)+'</dl><div class="tot">تستلم '+fmt(S.amt*rate())+' '+S.cur+'</div>';
+    return '<dl class="rv">'+row("العملية","بيع USDT")+row("تبيع",fmt(S.amt)+" USDT",1)+row("الشبكة",S.net,1)+row("السعر","1 USDT = "+rate().toFixed(4)+" "+S.cur,1)+row("العمولة (ضمن السعر)","0.5%")+row("رسوم الشبكة","تُحدَّد عند التنفيذ")+row("طريقة الاستلام",S.method)+row("الاسم",S.name)+row("حساب الاستلام",S.acct,1)+row("واتساب",waNum(),1)+'</dl><div class="tot">تستلم '+fmt(S.amt*rate())+' '+S.cur+'</div>';
   }
   function summaryText(){
-    return ["طلب FluxPay رقم "+S.id,"العملية: بيع USDT","المبلغ: "+fmt(S.amt)+" USDT ("+S.net+")","السعر: 1 USDT = "+rate().toFixed(4)+" "+S.cur,"المبلغ المستلم: "+fmt(S.amt*rate())+" "+S.cur,"طريقة الاستلام: "+S.method,"الاسم: "+S.name,"الحساب: "+S.acct,"تم إرسال المبلغ، وصورة الإرسال مرفقة."].join("\n");
+    return ["طلب FluxPay رقم "+S.id,"العملية: بيع USDT","المبلغ: "+fmt(S.amt)+" USDT ("+S.net+")","السعر: 1 USDT = "+rate().toFixed(4)+" "+S.cur,"المبلغ المستلم: "+fmt(S.amt*rate())+" "+S.cur,"طريقة الاستلام: "+S.method,"الاسم: "+S.name,"الحساب: "+S.acct,"واتساب: "+waNum(),"تم إرسال المبلغ، وصورة الإرسال مرفقة."].join("\n");
   }
   var TG="https://t.me/FluxPay1";
   var ORDER_URL=/github\.io$/.test(location.hostname)?"https://kkgxkh4ptgsy.ample.run":"";
   function doneHtml(){
+    if(S.delivered) return '<h2>تم استلام طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()+'<div class="msg" style="margin-top:12px;background:#DDEFE3;color:#0F5A43">سيتم تأكيد طلبك خلال ساعة.</div><div class="wnav" style="margin-top:14px"><button type="button" class="ghost" data-act="again">طلب جديد</button></div>';
     var h='<h2>تم تسجيل طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()
      +'<div class="addr"><b>أرسل '+fmt(S.amt)+' USDT على شبكة '+S.net+' إلى:</b><code>'+ADDR[S.net]+'</code><button type="button" data-act="copy">نسخ العنوان</button><small>أرسل على الشبكة المحددة فقط. الإرسال على شبكة مختلفة قد يؤدي إلى فقدان المبلغ.</small></div>'
      +'<div class="msg" style="margin-top:12px">بعد تحويل المبلغ، سيتم تأكيد طلبك خلال ساعة.</div>';
@@ -492,6 +496,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     var h='<ol class="prog">'+TITLES.map(function(t,i){
       return '<li'+(i+1===step?' aria-current="step"':'')+(i+1<step?' class="done"':'')+'>'+t+'</li>';
     }).join("")+'</ol>';
+    if(step===5&&S.delivered)h="";
     if(step===1){
       h+='<h2>ماذا تريد أن تفعل؟</h2><div class="tabs" style="margin-top:12px"><button type="button" data-act="mode" data-v="sell" aria-selected="'+sell()+'">بيع USDT</button><button type="button" data-act="mode" data-v="buy" aria-selected="false" disabled>شراء USDT</button></div>'
        +'<p class="s">'+(sell()?'ترسل ما لديك من USDT، وتستلم ثمنه بعملتك.':'تدفع بعملتك، وتستلم USDT في محفظتك.')+'</p>'
@@ -513,6 +518,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       }else{
         h+='<div class="field"><label for="w-wallet">عنوان محفظة USDT على شبكة '+S.net+'</label><input id="w-wallet" type="text" style="font-size:15px" placeholder="'+(S.net==="TRC20"?'T…':'0x…')+'" value="'+esc(S.wallet).replace(/"/g,"&quot;")+'"></div>';
       }
+      h+='<div class="field"><label for="w-wa">اكتب رقم واتساب الخاص بك</label><input id="w-wa" type="tel" inputmode="tel" autocomplete="tel" style="font-size:17px" placeholder="رقم الواتساب" value="'+esc(S.wa||"").replace(/"/g,"&quot;")+'"></div>';
       h+=nav(true,'متابعة','next');
     }else if(step===4){
       h+='<h2>ملخص الطلب</h2><dl class="rv">'
@@ -524,7 +530,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
        +row("رسوم الشبكة","تُحدَّد عند التنفيذ")
        +row(sell()?"طريقة الاستلام":"طريقة الدفع",S.method)
        +row("الاسم",S.name)
-       +(sell()?row("حساب الاستلام",S.acct,1):row("محفظتك",S.wallet,1))
+       +(sell()?row("حساب الاستلام",S.acct,1):row("محفظتك",S.wallet,1))+row("واتساب",waNum(),1)
        +'</dl><div class="tot">'+(sell()?'تستلم ':'تدفع ')+fmt(S.amt*rate())+' '+S.cur+'</div>';
       if(sell()){
         h+='<div class="addr"><b>أرسل '+fmt(S.amt)+' USDT على شبكة '+S.net+' إلى:</b><code>'+ADDR[S.net]+'</code><button type="button" data-act="copy">نسخ العنوان</button><small>أرسل على الشبكة المحددة فقط. الإرسال على شبكة مختلفة قد يؤدي إلى فقدان المبلغ.</small></div>';
@@ -575,6 +581,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     if(t.id==="w-amt"){S.amt=parseFloat(t.value.replace(/,/g,""))||0;upd()}
     else if(t.id==="w-name")S.name=t.value;
     else if(t.id==="w-acct")S.acct=t.value;
+    else if(t.id==="w-wa")S.wa=t.value;
     else if(t.id==="w-wallet")S.wallet=t.value.trim();
   });
   $("wiz").addEventListener("change",function(e){
