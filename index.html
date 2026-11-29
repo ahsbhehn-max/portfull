@@ -93,7 +93,7 @@ select{width:auto;min-width:110px}
 .msg:not([hidden]),.addr:not([hidden]){animation:view .25s ease}
 details>p{animation:view .25s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{--bg:#F4F2FF;--surface:#FFFFFF;--ink:#1A1446;--muted:#5E5A86;--line:#E0DCFA;--accent:#5B3DF5;--accent2:#00C2A8;--accent3:#2D7BFF;--accent-ink:#FFFFFF;--warn:#8A4B00;--warn-bg:#FFEFD6}
+:root{--bg:#F4F2FF;--surface:#FFFFFF;--ink:#1A1446;--muted:#5E5A86;--line:#E0DCFA;--accent:#5B3DF5;--accent2:#D4A85A;--accent3:#2D7BFF;--accent-ink:#FFFFFF;--warn:#8A4B00;--warn-bg:#FFEFD6}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D0A26;--surface:#18123F;--ink:#F1EEFF;--muted:#A9A3D6;--line:#2E2766;--accent:#8F7BFF;--accent2:#2EE6C5;--accent3:#4C9BFF;--accent-ink:#0D0A26;--warn:#FFD28A;--warn-bg:#32240B}}
 :root[data-theme="dark"]{--bg:#0D0A26;--surface:#18123F;--ink:#F1EEFF;--muted:#A9A3D6;--line:#2E2766;--accent:#8F7BFF;--accent2:#2EE6C5;--accent3:#4C9BFF;--accent-ink:#0D0A26;--warn:#FFD28A;--warn-bg:#32240B}
 body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 90% -6%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%),radial-gradient(700px 440px at -4% 12%,color-mix(in srgb,var(--accent2) 20%,transparent),transparent 62%);background-repeat:no-repeat}
@@ -109,11 +109,20 @@ body{background-color:var(--bg);background-image:radial-gradient(900px 520px at 
 .fl.b{animation-delay:-1.4s}.fl.c{animation-delay:-2.6s}.fl.d{animation-delay:-3.4s}.fl.e{animation-duration:3.6s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;background:var(--accent)}
-.chips span:nth-child(3n+1)::before{background:#FF4F7B}.chips span:nth-child(3n+2)::before{background:var(--accent2)}.chips span:nth-child(3n)::before{background:#FFC53D}
+.chips span:nth-child(3n+1)::before{background:#C46F4B}.chips span:nth-child(3n+2)::before{background:var(--accent2)}.chips span:nth-child(3n)::before{background:#E8C77E}
 .net::before{content:"";display:block;width:38px;height:38px;border-radius:12px;margin-bottom:12px;background:var(--g)}
-.net:nth-child(1){--g:linear-gradient(135deg,#FF9A52,#FF4F7B)}.net:nth-child(2){--g:linear-gradient(135deg,#9A6BFF,#4B2FF0)}.net:nth-child(3){--g:linear-gradient(135deg,#FFD35C,#FF9F1C)}
+.net:nth-child(1){--g:linear-gradient(135deg,#E8A870,#C46F4B)}.net:nth-child(2){--g:linear-gradient(135deg,#8FD3B6,#3E9F82)}.net:nth-child(3){--g:linear-gradient(135deg,#EFD491,#C99A45)}
 .net,.calc,.wz{border-radius:22px}
 @media (max-width:860px){.art{max-width:300px;margin:14px auto 0}}
+.wrap{position:relative;z-index:1}
+.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fx{position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;opacity:.2;animation:rise 30s linear infinite;will-change:transform;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.fx::after{content:"";position:absolute;inset:11%;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+.fx.t{background:linear-gradient(135deg,#3DBE94,#0E7A5C)}
+.fx.d{background:linear-gradient(135deg,#E8A870,#C46F4B)}
+.fx.s{background:linear-gradient(135deg,#8FD3B6,#3E9F82)}
+.fx.j{background:linear-gradient(135deg,#EFD491,#C99A45);color:#3B2A00}
+@keyframes rise{0%{transform:translate3d(var(--x0),108vh,0) rotate(-14deg)}100%{transform:translate3d(var(--x1),-22vh,0) rotate(16deg)}}
 .chat-fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent3));box-shadow:0 14px 30px -10px var(--accent);cursor:pointer;transition:transform .15s ease}
 .chat-fab:active{transform:scale(.96)}
 .chat{position:fixed;inset-inline-start:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:31;width:min(380px,calc(100vw - 32px));height:min(70vh,540px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -20px rgba(20,10,80,.5);overflow:hidden}
@@ -168,6 +177,56 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 .ct-t{font-size:14px;color:var(--muted);margin-top:6px}
 .ct-row{display:flex;gap:8px}
 .ct{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent3));color:var(--accent-ink);font-weight:700;font-size:15px}
+
+/* calm theme */
+:root{--bg:#F4F7F5;--surface:#FFFFFF;--ink:#22302F;--muted:#667C79;--line:#DCE6E2;--accent:#2F7A70;--accent2:#3DBE94;--accent3:#3F8C86;--accent-ink:#FFFFFF;--warn:#7A5A1E;--warn-bg:#FBF1DC;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1B1A;--surface:#162625;--ink:#E7F1EE;--muted:#8FA9A4;--line:#25403D;--accent:#79C2B5;--accent2:#A4D5CB;--accent3:#8FCFC2;--accent-ink:#0F1B1A;--warn:#E9CF96;--warn-bg:#2B2514;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B1A;--surface:#162625;--ink:#E7F1EE;--muted:#8FA9A4;--line:#25403D;--accent:#79C2B5;--accent2:#A4D5CB;--accent3:#8FCFC2;--accent-ink:#0F1B1A;--warn:#E9CF96;--warn-bg:#2B2514;color-scheme:dark}
+body{background-image:radial-gradient(900px 520px at 90% -6%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%),radial-gradient(700px 440px at -4% 12%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 62%)}
+.logo{background:none;-webkit-text-fill-color:currentColor;color:var(--accent)}
+h1,h2{font-weight:600;letter-spacing:-.2px}
+.cta,.chat-fab,.ct{background:var(--accent)}
+.cta{box-shadow:0 8px 20px -12px var(--accent)}
+.chat-fab{box-shadow:0 10px 24px -12px var(--accent)}
+.ch-h{background:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.steps li::before{background:var(--accent)}
+.calc,.wz{box-shadow:0 18px 44px -28px rgba(34,48,47,.3);border-color:var(--line);border-radius:26px}
+.nets button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.fx{opacity:.14;box-shadow:none}
+
+/* deep green design */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#07261D;--surface:#0E3528;--ink:#F2EDDC;--muted:#9DB8AC;--line:#1F4B3C;--accent:#D4A85A;--accent2:#3DBE94;--accent3:#0E7A5C;--accent-ink:#0B2B21;--warn:#E8C77E;--warn-bg:#12392C;color-scheme:dark}
+.calc,.wz,.chat{--surface:#F7F2E4;--bg:#EDE6D2;--ink:#0B2B21;--muted:#5E7268;--line:#D8D0B8;--accent:#0F5A43;--accent2:#1F8F6B;--accent-ink:#F7F2E4;--warn:#7A4E0C;--warn-bg:#F6E6BF;color-scheme:light}
+body{background-color:var(--bg);background-image:radial-gradient(900px 620px at 88% -8%,rgba(31,143,107,.30),transparent 62%),radial-gradient(700px 500px at -6% 16%,rgba(212,168,90,.10),transparent 62%),linear-gradient(180deg,transparent 55%,#051A14)}
+.logo{color:var(--accent);font-weight:700;letter-spacing:.3px}
+.eyebrow{display:inline-block;padding:6px 16px;margin-bottom:18px;border:1px solid var(--line);border-radius:999px;background:rgba(212,168,90,.09);color:var(--accent);font-size:14px}
+h1{font-weight:700;letter-spacing:-.5px}
+.calc,.wz,.chat{color:var(--ink)}
+.calc,.wz{border:1px solid #CFC7AD;border-radius:28px;box-shadow:0 36px 80px -34px rgba(0,0,0,.75)}
+.cta,.chat-fab,.ct{background:linear-gradient(180deg,#E6BF74,#CFA24F);color:#0B2B21}
+.cta{box-shadow:0 12px 26px -14px rgba(212,168,90,.8)}
+.chat-fab{box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.ch-h{background:#0F5A43;color:#F7F2E4}
+.tabs button[aria-selected="true"]{background:#0F5A43;color:#F7F2E4}
+.m.u{background:#0F5A43;color:#F7F2E4}
+.steps{grid-template-columns:repeat(3,1fr);gap:16px}
+.steps li{display:block;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+.steps li::before{background:var(--accent);color:var(--accent-ink);margin-bottom:16px}
+.net{background:var(--surface);border-radius:24px}
+.chips span{border-color:#2B6B55;background:rgba(61,190,148,.07)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 22px;margin-bottom:10px}
+.risk{border:1px solid #2B6B55}
+.fx{opacity:.17}
+.fx.t{background:linear-gradient(135deg,#3DBE94,#0E7A5C)}.fx.d{background:linear-gradient(135deg,#E8A870,#C46F4B)}
+.fx.s{background:linear-gradient(135deg,#8FD3B6,#3E9F82)}.fx.j{background:linear-gradient(135deg,#EFD491,#C99A45)}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+.wnav a.ghost{flex:1;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 22px;font:inherit}
+.proof{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.pick{display:block;text-align:center;border:1.5px dashed var(--accent);border-radius:12px;padding:14px;margin:10px 0;color:var(--accent);font-weight:700;cursor:pointer}
+#w-prev{display:block;max-width:100%;max-height:260px;margin:10px auto;border-radius:12px;object-fit:contain}
+#w-prev[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -182,9 +241,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <main id="top">
     <div class="hero">
       <div>
+        <div class="eyebrow">بيع USDT واستلم بعملتك المحلية</div>
         <h1>حوّل USDT إلى مال في جيبك.</h1>
         <p class="lead">أرسل USDT واستلم ثمنه بعملتك عبر محفظتك أو بنكك. ترى السعر والمبلغ النهائي قبل أن تؤكد.</p>
-        <svg class="art" viewBox="0 0 360 230" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E0BC"/><stop offset="1" stop-color="#0A8FD6"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A52"/><stop offset="1" stop-color="#FF4F7B"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6BFF"/><stop offset="1" stop-color="#4B2FF0"/></linearGradient></defs><ellipse cx="180" cy="118" rx="158" ry="56" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" transform="rotate(-10 180 118)"/><g class="fl a"><circle cx="180" cy="118" r="64" fill="url(#g1)"/><circle cx="180" cy="118" r="50" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><text x="180" y="140" text-anchor="middle" font-size="60" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">₮</text></g><g class="fl b"><circle cx="58" cy="64" r="34" fill="url(#g3)"/><text x="58" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">₪</text></g><g class="fl c"><circle cx="304" cy="70" r="30" fill="url(#g2)"/><text x="304" y="81" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">$</text></g><g class="fl d"><circle cx="292" cy="188" r="26" fill="#FFC53D"/><text x="292" y="197" text-anchor="middle" font-size="22" font-weight="700" fill="#3B2A00" font-family="system-ui,sans-serif">JD</text></g><g class="fl e" fill="#00C2A8"><path d="M92 176l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/></g><g class="fl c" fill="#FF4F7B"><circle cx="128" cy="26" r="6"/></g></svg>
+        <svg class="art" viewBox="0 0 360 230" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DBE94"/><stop offset="1" stop-color="#0E7A5C"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A870"/><stop offset="1" stop-color="#C46F4B"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD3B6"/><stop offset="1" stop-color="#3E9F82"/></linearGradient></defs><ellipse cx="180" cy="118" rx="158" ry="56" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" transform="rotate(-10 180 118)"/><g class="fl a"><circle cx="180" cy="118" r="64" fill="url(#g1)"/><circle cx="180" cy="118" r="50" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><text x="180" y="140" text-anchor="middle" font-size="60" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">₮</text></g><g class="fl b"><circle cx="58" cy="64" r="34" fill="url(#g3)"/><text x="58" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">₪</text></g><g class="fl c"><circle cx="304" cy="70" r="30" fill="url(#g2)"/><text x="304" y="81" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">$</text></g><g class="fl d"><circle cx="292" cy="188" r="26" fill="#E8C77E"/><text x="292" y="197" text-anchor="middle" font-size="22" font-weight="700" fill="#3B2A00" font-family="system-ui,sans-serif">JD</text></g><g class="fl e" fill="#D4A85A"><path d="M92 176l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/></g><g class="fl c" fill="#C46F4B"><circle cx="128" cy="26" r="6"/></g></svg>
       </div>
 
       <div class="calc" aria-label="حاسبة السعر">
@@ -385,6 +445,49 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   function nav(back,label,act){
     return '<p class="msg" id="w-err" hidden></p><div class="wnav">'+(back?'<button type="button" class="ghost" data-act="back">رجوع</button>':'')+'<button type="button" class="cta" data-act="'+act+'">'+label+'</button></div>';
   }
+  function summaryHtml(){
+    return '<dl class="rv">'+row("العملية","بيع USDT")+row("تبيع",fmt(S.amt)+" USDT",1)+row("الشبكة",S.net,1)+row("السعر","1 USDT = "+rate().toFixed(4)+" "+S.cur,1)+row("العمولة (ضمن السعر)","0.5%")+row("رسوم الشبكة","تُحدَّد عند التنفيذ")+row("طريقة الاستلام",S.method)+row("الاسم",S.name)+row("حساب الاستلام",S.acct,1)+'</dl><div class="tot">تستلم '+fmt(S.amt*rate())+' '+S.cur+'</div>';
+  }
+  function summaryText(){
+    return ["طلب FluxPay رقم "+S.id,"العملية: بيع USDT","المبلغ: "+fmt(S.amt)+" USDT ("+S.net+")","السعر: 1 USDT = "+rate().toFixed(4)+" "+S.cur,"المبلغ المستلم: "+fmt(S.amt*rate())+" "+S.cur,"طريقة الاستلام: "+S.method,"الاسم: "+S.name,"الحساب: "+S.acct,"تم إرسال المبلغ، وصورة الإرسال مرفقة."].join("\n");
+  }
+  var TG="https://t.me/FluxPay1";
+  var ORDER_URL=/github\.io$/.test(location.hostname)?"https://kkgxkh4ptgsy.ample.run":"";
+  function doneHtml(){
+    var h='<h2>تم تسجيل طلبك</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'+summaryHtml()
+     +'<div class="addr"><b>أرسل '+fmt(S.amt)+' USDT على شبكة '+S.net+' إلى:</b><code>'+ADDR[S.net]+'</code><button type="button" data-act="copy">نسخ العنوان</button><small>أرسل على الشبكة المحددة فقط. الإرسال على شبكة مختلفة قد يؤدي إلى فقدان المبلغ.</small></div>'
+     +'<div class="msg" style="margin-top:12px">بعد تحويل المبلغ، سيتم تأكيد طلبك خلال ساعة.</div>';
+    if(S.delivered){h+='<div class="msg" style="margin-top:12px;background:#DDEFE3;color:#0F5A43">تم إرسال طلبك وصورة الإرسال بنجاح. سيتم تأكيد الطلب خلال ساعة.</div>';}else if(!S.sent){
+      h+='<div class="wnav"><button type="button" class="cta" data-act="sent">أرسلت المبلغ</button></div>';
+    }else{
+      h+='<div class="proof"><b>صورة الإرسال</b><p class="s">أرفق لقطة شاشة التحويل من محفظتك أو منصتك.</p><label class="pick" for="w-proof">اختر صورة</label><input id="w-proof" type="file" accept="image/*" hidden><img id="w-prev" alt="صورة الإرسال" hidden><p class="s" id="w-pn"></p><button type="button" class="cta" data-act="tg">إرسال الطلب وصورة الإرسال</button><p class="s" style="margin-top:8px">إذا تعذّر الإرسال، ننسخ لك تفاصيل الطلب وتفتح محادثة تيليجرام لتلصقها وتُرفق الصورة.</p></div>';
+    }
+    return h+'<div class="wnav" style="margin-top:14px"><a class="ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">تيليجرام</a><button type="button" class="ghost" data-act="again">طلب جديد</button></div>';
+  }
+  async function tg(){
+    var text=summaryText(), n=$("w-pn");
+    if(ORDER_URL){
+      if(!S.proof){ n.textContent="اختر صورة الإرسال أولًا."; return; }
+      var bt=document.querySelector("[data-act=tg]"); if(bt) bt.disabled=true; n.textContent="جاري الإرسال…";
+      try{
+        var fd=new FormData(); fd.append("order",text); fd.append("photo",S.proof,S.proof.name||"proof.jpg");
+        var r=await fetch(ORDER_URL,{method:"POST",body:fd}), j={}; try{ j=await r.json(); }catch(x){}
+        if(r.ok&&j.ok){ S.delivered=true; render(); return; }
+        n.textContent="تعذّر الإرسال"+(j.detail?(": "+j.detail):"")+". سنفتح تيليجرام لإرسالها يدويًا.";
+      }catch(e){ n.textContent="تعذّر الاتصال. سنفتح تيليجرام لإرسالها يدويًا."; }
+      if(bt) bt.disabled=false;
+    }
+    try{
+      if(navigator.share){
+        var d={text:text};
+        if(S.proof&&navigator.canShare&&navigator.canShare({files:[S.proof]})) d.files=[S.proof];
+        if(d.files||!S.proof){ await navigator.share(d); return; }
+      }
+    }catch(e){ if(e&&e.name==="AbortError") return; }
+    try{ await navigator.clipboard.writeText(text); }catch(e){}
+    window.open(TG,"_blank","noopener");
+    if(n) n.textContent=(n.textContent.indexOf("تعذّر")===0?n.textContent+" ":"")+"نسخنا تفاصيل الطلب. الصقها في محادثة تيليجرام وأرفق صورة الإرسال.";
+  }
   function render(){
     var h='<ol class="prog">'+TITLES.map(function(t,i){
       return '<li'+(i+1===step?' aria-current="step"':'')+(i+1<step?' class="done"':'')+'>'+t+'</li>';
@@ -430,9 +533,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
       }
       h+=nav(true,'تأكيد الطلب','confirm');
     }else{
-      h+='<h2>تم تسجيل الطلب</h2><p class="s">رقم طلبك:</p><div class="out" style="margin-bottom:14px">'+S.id+'</div>'
-       +'<div class="msg">احتفظ برقم طلبك، فستحتاجه لمراجعتنا في أي وقت.</div>'
-       +'<div class="wnav"><button type="button" class="cta" data-act="again">طلب جديد</button></div>';
+      h+=doneHtml();
     }
     var ch=step!==lastStep, d=step>=lastStep?-18:18; lastStep=step;
     $("wiz").innerHTML='<div class="pane'+(ch?' in':'')+'" style="--dx:'+d+'px">'+h+'</div>'; upd();
@@ -444,6 +545,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
     if(t){ if(!S)init(false); render(); window.scrollTo(0,0); }
     else if(location.hash){ var e=document.getElementById(location.hash.slice(1)); if(e)e.scrollIntoView(); }
   }
+  $("wiz").addEventListener("change",function(e){
+    if(e.target.id!=="w-proof")return;
+    var f=e.target.files[0],n=$("w-pn"),im=$("w-prev");
+    if(!f)return;
+    if(f.type.indexOf("image/")!==0||f.size>10*1024*1024){n.textContent="اختر صورة بحجم أقل من 10 ميغابايت.";return}
+    S.proof=f;im.src=URL.createObjectURL(f);im.hidden=false;n.textContent="تم اختيار الصورة: "+f.name;
+  });
   $("wiz").addEventListener("click",function(e){
     var b=e.target.closest("[data-act]"); if(!b)return;
     var a=b.dataset.act, v=b.dataset.v;
@@ -459,6 +567,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
     else if(a==="copy"){try{navigator.clipboard.writeText(ADDR[S.net]).then(function(){b.textContent="تم النسخ"})}catch(x){}}
     else if(a==="confirm"){S.id="FP-"+Math.random().toString(36).slice(2,8).toUpperCase();step=5;render()}
     else if(a==="again"){init(false);render()}
+    else if(a==="sent"){S.sent=true;render();var pf=$("wiz").querySelector(".proof");if(pf)pf.scrollIntoView({behavior:"smooth",block:"center"})}
+    else if(a==="tg"){tg()}
   });
   $("wiz").addEventListener("input",function(e){
     var t=e.target;
@@ -474,6 +584,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   window.addEventListener("hashchange",route);
   route();
 })();
+</script>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+<script>
+(function(){var box=document.getElementById("bgfx"),S=[["₮","t"],["$","d"],["₪","s"],["JD","j"]];
+for(var i=0;i<18;i++){var s=S[i%4],e=document.createElement("span");e.className="fx "+s[1];e.textContent=s[0];
+var sz=56+((i*29)%70),x=(i*53)%100;
+e.style.cssText="width:"+sz+"px;height:"+sz+"px;font-size:"+Math.round(sz*(s[0]==="JD"?.36:.55))+"px;--x0:"+x+"vw;--x1:"+(x+(i%2?8:-8))+"vw;animation-duration:"+(26+(i*7)%22)+"s;animation-delay:-"+((i*5)%30)+"s";
+box.appendChild(e)}})();
 </script>
 <button class="chat-fab" id="fab" type="button" aria-expanded="false" aria-controls="chat">💬 الدعم الفني</button>
 <section class="chat" id="chat" hidden aria-label="الدعم الفني">
