@@ -474,7 +474,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
     if(S.delivered){h+='<div class="msg" style="margin-top:12px;background:#DDEFE3;color:#0F5A43">تم إرسال طلبك وصورة الإرسال بنجاح. سيتم تأكيد الطلب خلال ساعة.</div>';}else if(!S.sent){
       h+='<div class="wnav"><button type="button" class="cta" data-act="sent">أرسلت المبلغ</button></div>';
     }else{
-      h+='<div class="proof"><b>صورة الإرسال</b><p class="s">أرفق لقطة شاشة التحويل من محفظتك أو منصتك.</p><label class="pick" for="w-proof">اختر صورة</label><input id="w-proof" type="file" accept="image/*" hidden><img id="w-prev" alt="صورة الإرسال" hidden><p class="s" id="w-pn"></p><button type="button" class="cta" data-act="tg">إرسال الطلب وصورة الإرسال</button><p class="s" style="margin-top:8px">إذا تعذّر الإرسال، ننسخ لك تفاصيل الطلب وتفتح محادثة تيليجرام لتلصقها وتُرفق الصورة.</p></div>';
+      h+='<div class="proof"><b>صورة الإرسال</b><p class="s">أرفق لقطة شاشة التحويل من محفظتك أو منصتك.</p><label class="pick" for="w-proof">اختر صورة</label><input id="w-proof" type="file" accept="image/*" hidden><img id="w-prev" alt="صورة الإرسال" hidden><p class="s" id="w-pn"></p><button type="button" class="cta" data-act="tg">إرسال الطلب وصورة الإرسال</button></div>';
     }
     return h+'<div class="wnav" style="margin-top:14px"><a class="ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">التواصل مع الدعم</a></div>';
   }
@@ -528,7 +528,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:18p
       }else{
         h+='<div class="field"><label for="w-wallet">عنوان محفظة USDT على شبكة '+S.net+'</label><input id="w-wallet" type="text" style="font-size:15px" placeholder="'+(S.net==="TRC20"?'T…':'0x…')+'" value="'+esc(S.wallet).replace(/"/g,"&quot;")+'"></div>';
       }
-      h+='<div class="field"><label for="w-wa">اكتب رقم واتساب الخاص بك</label><div class="row"><input id="w-cc" list="w-ccs" autocomplete="off" type="tel" inputmode="tel" aria-label="رمز الدولة" style="font-size:17px;width:104px;flex:0 0 104px;text-align:center" value="'+esc(S.cc||"+").replace(/"/g,"&quot;")+'"><input id="w-wa" type="tel" inputmode="tel" autocomplete="tel" style="font-size:17px" placeholder="رقم الواتساب" value="'+esc(S.wa||"").replace(/"/g,"&quot;")+'"></div><datalist id="w-ccs">'+ccOptions()+'</datalist><p class="meta" style="margin:6px 0 0">اختر رمز دولتك من القائمة أو اكتبه، ثم رقمك</p></div>';
+      h+='<div class="field"><label for="w-wa">اكتب رقم واتساب الخاص بك</label><div class="row"><input id="w-cc"'+(S.cur==="USD"?'':' list="w-ccs"')+' autocomplete="off" type="tel" inputmode="tel" aria-label="رمز الدولة" style="font-size:17px;width:104px;flex:0 0 104px;text-align:center" value="'+esc(S.cc||"+").replace(/"/g,"&quot;")+'"><input id="w-wa" type="tel" inputmode="tel" autocomplete="tel" style="font-size:17px" placeholder="رقم الواتساب" value="'+esc(S.wa||"").replace(/"/g,"&quot;")+'"></div>'+(S.cur==="USD"?'':'<datalist id="w-ccs">'+ccOptions()+'</datalist>')+'<p class="meta" style="margin:6px 0 0">'+(S.cur==="USD"?"اكتب رمز دولتك ثم رقمك":"اختر رمز دولتك من القائمة أو اكتبه، ثم رقمك")+'</p></div>';
       h+=nav(true,'متابعة','next');
     }else if(step===4){
       h+='<h2>ملخص الطلب</h2><dl class="rv">'
