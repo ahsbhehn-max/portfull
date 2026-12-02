@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#082B20">
 <title>FluxPay | بيع USDT بعملتك المحلية</title>
 <style>
-:root{--bg:#082B20;--row:#0D3A2B;--line:#1C5642;--ink:#F2F5EF;--mut:#8FB4A3;--acc:#E8C16A;--ai:#10271E;--err:#FF9C8A;color-scheme:dark}
+:root{--bg:#04201A;--row:rgba(221,184,116,.07);--line:rgba(221,184,116,.22);--ink:#F6F1E6;--mut:#A5BBAE;--acc:#DDB874;--ai:#1A1408;--err:#FF9C8A;color-scheme:dark}
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 85% -10%,rgba(46,138,106,.30),transparent 60%),radial-gradient(700px 480px at 0% 105%,rgba(221,184,116,.13),transparent 60%)}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",system-ui,"Segoe UI",Roboto,Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+body{color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",system-ui,"Segoe UI",Roboto,Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
 #app{max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) 22px calc(170px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-weight:800;font-size:21px;letter-spacing:.5px;color:var(--acc)}
+.logo{font-weight:800;font-size:22px;letter-spacing:.8px;background:linear-gradient(90deg,#F3DDA6,#C89B4A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lnk,.ico{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;padding:8px 0}
 .ico{font-size:26px;line-height:1}
-.prog{height:3px;background:var(--line);margin-bottom:30px}
-.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prog{height:3px;background:var(--line);margin-bottom:30px;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#B98B3E,#F3DDA6);transition:width .3s}
 .scr{animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
 h1{font-size:40px;line-height:1.25;font-weight:800;margin:26px 0 18px}
@@ -31,7 +33,7 @@ h2{font-size:30px;line-height:1.3;font-weight:800;margin-bottom:8px}
 .opt .t{flex:1}
 .opt small{color:var(--mut);font-size:14px;direction:ltr}
 .opt .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
-.opt.on{color:var(--acc);font-weight:700}
+.opt.on{color:var(--acc);font-weight:700;background:linear-gradient(270deg,rgba(221,184,116,.10),transparent)}
 .opt.on .r{border-color:var(--acc);background:radial-gradient(var(--acc) 45%,transparent 50%)}
 .in{width:100%;background:none;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:700 28px/1.4 inherit;padding:10px 0;outline:none;border-radius:0}
 .in:focus{border-color:var(--acc)}
@@ -52,19 +54,19 @@ h2{font-size:30px;line-height:1.3;font-weight:800;margin-bottom:8px}
 .drop{display:block;text-align:center;padding:26px;border:1px dashed var(--acc);color:var(--acc);font-weight:700;cursor:pointer;margin:14px 0}
 #pv{display:block;max-width:100%;max-height:240px;margin:10px auto;object-fit:contain}
 #pv[hidden]{display:none}
-.ok{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--ai);display:grid;place-items:center;font-size:34px;font-weight:800;margin:26px 0 18px}
+.ok{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,#EBCD90,#C99B4B);color:var(--ai);display:grid;place-items:center;font-size:34px;font-weight:800;margin:26px 0 18px}
 .oid{font:800 26px ui-monospace,Menlo,monospace;direction:ltr;text-align:right;margin-bottom:12px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary::after{content:"−"}
 details p{color:var(--mut);margin-top:8px;font-size:16px}
-#bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:center}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:rgba(4,28,22,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;align-items:center}
 #bar:empty{display:none}
-.btn{display:block;width:100%;max-width:516px;padding:16px;border:0;border-radius:10px;background:var(--acc);color:var(--ai);font:700 17px/1.2 inherit;text-align:center;text-decoration:none;cursor:pointer}
-.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn{display:block;width:100%;max-width:516px;padding:16px;border:0;border-radius:12px;background:linear-gradient(180deg,#EBCD90,#C99B4B);color:var(--ai);font:700 17px/1.2 inherit;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -12px rgba(221,184,116,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid rgba(221,184,116,.5);box-shadow:none}
 .btn.sm{padding:11px;font-size:15px}
-.btn:disabled{opacity:.4}
+.btn:disabled{opacity:.38;box-shadow:none}
 .btn:active{transform:scale(.985)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -86,8 +88,8 @@ var TG="https://t.me/FluxPay1",API=/github\.io$/.test(location.hostname)?"https:
 var CT="فلسطين:970,الأردن:962,مصر:20,السعودية:966,الإمارات:971,الكويت:965,قطر:974,البحرين:973,عُمان:968,العراق:964,سوريا:963,لبنان:961,اليمن:967,ليبيا:218,تونس:216,الجزائر:213,المغرب:212,السودان:249,إسرائيل:972,تركيا:90,أمريكا:1,كندا:1,بريطانيا:44,ألمانيا:49,فرنسا:33,إيطاليا:39,إسبانيا:34,هولندا:31,أستراليا:61";
 var FAQ=[["كم العمولة؟","0.5% على البيع، محسوبة ضمن السعر المعروض. رسوم الشبكة تُحدَّد عند التنفيذ."],["ما الحد الأدنى للطلب؟","100 USDT للطلب الواحد، وما في حد أعلى."],["أي شبكة أختار؟","اختر شبكة محفظتك: TRC20 (Tron) أو ERC20 (Ethereum) أو BEP20 (BNB Smart Chain). يجب أن تطابق الشبكة التي ترسل منها."],["ما طرق الاستلام؟","دولار: Wise أو PayPal أو Western Union. شيقل: Jawwal Pay أو Bank of Palestine. دينار: CliQ. جنيه: InstaPay أو Vodafone Cash. ريال: STC Pay. وتحويل بنكي لكل العملات."],["كم تستغرق العملية؟","يتم تأكيد الطلب خلال ساعة من تحويل المبلغ."],["هل يمكن إلغاء الطلب؟","قبل إرسال USDT نعم. بعد الإرسال لا يمكن التراجع عن تحويل البلوكتشين."],["أرسلت على شبكة خاطئة، ماذا أفعل؟","تواصل مع الدعم فورًا مع رقم الطلب ومعرّف التحويل (TXID). قد لا يكون الاسترجاع ممكنًا، لذلك تأكد من الشبكة والعنوان قبل الإرسال."],["هل يمكنني شراء USDT؟","الشراء غير متاح حاليًا، والخدمة هي البيع واستلام المال."],["هل تطلبون مفتاحي الخاص؟","أبدًا. لا تشارك مفتاحك الخاص أو عبارة الاسترداد مع أي شخص."]];
 var F=["amount","cur","net","method","name","acct","wa","review","send","done"];
-var S;
-function reset(){S={amt:"",cur:"USD",net:"TRC20",method:"",name:"",acct:"",cc:"+",wa:"",id:"",proof:null,sent:false,delivered:false,edit:false,from:"home"}}
+var S,CB={USD:"بالدولار",ILS:"بالشيقل",JOD:"بالدينار الأردني",EGP:"بالجنيه المصري",SAR:"بالريال السعودي"};
+function reset(){S={amt:"",cur:"USD",net:"",method:"",name:"",acct:"",cc:"+",wa:"",id:"",proof:null,sent:false,delivered:false,edit:false,from:"home"}}
 reset();
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -103,13 +105,14 @@ function kv(ed){return rows().map(function(r){return'<div class="kv"'+(ed&&r[2]?
 function txt(){return["طلب FluxPay رقم "+S.id,"العملية: بيع USDT","المبلغ: "+fmt(amt())+" USDT ("+S.net+")","السعر: 1 USDT = "+rate().toFixed(4)+" "+S.cur,"المبلغ المستلم: "+fmt(amt()*rate())+" "+S.cur,"طريقة الاستلام: "+S.method,"الاسم: "+S.name,"الحساب: "+S.acct,"واتساب: "+waNum()].join("\n")}
 function cur(){var s=location.hash.slice(1)||"home";if(s!=="home"&&s!=="support"&&F.indexOf(s)<0)return"home";if(F.indexOf(s)>0&&!(amt()>=MIN))return"home";if((s==="send"||s==="done")&&!S.id)return"home";if(s==="done"&&!S.delivered)return"home";return s}
 function go(s){if(location.hash.slice(1)===s)render(cur());else location.hash=s}
-function chk(s){if(s==="amount"&&!(amt()>=MIN&&isFinite(amt())))return"الحد الأدنى للطلب 100 USDT.";if(s==="name"&&S.name.trim().length<2)return"اكتب الاسم الكامل.";if(s==="acct"&&S.acct.trim().length<4)return"اكتب بيانات الاستلام.";if(s==="wa"&&!waOK())return"اكتب رمز الدولة ورقم واتساب صحيح.";return""}
+function chk(s){if(s==="amount"&&!(amt()>=MIN&&isFinite(amt())))return"الحد الأدنى للطلب 100 USDT.";if(s==="name"&&S.name.trim().length<2)return"اكتب الاسم الكامل.";if(s==="acct"&&S.acct.trim().length<4)return"اكتب بيانات الاستلام.";if(s==="wa"&&!waOK())return"اكتب رمز الدولة ورقم واتساب صحيح.";if(s==="net"&&!S.net)return"اختر الشبكة.";if(s==="method"&&!S.method)return"اختر طريقة الاستلام.";return""}
 function next(){var s=cur(),m=chk(s);if(m){var e=Q("#err");if(e)e.textContent=m;return}if(S.edit){S.edit=false;go("review");return}go(F[F.indexOf(s)+1])}
 function back(){var s=cur();if(S.edit){S.edit=false;go("review");return}var i=F.indexOf(s);go(i>0?F[i-1]:"home")}
-function pick(k,v){if(k==="cur"&&v!==S.cur){S.cur=v;S.method="";S.cc=CC[v];S.edit=false}else if(k==="cur")S.cur=v;if(k==="net")S.net=v;if(k==="method")S.method=v;render(cur());setTimeout(next,150)}
+function pick(k,v){var s=cur();if(k==="cur"&&v!==S.cur){S.cur=v;S.method="";S.cc=CC[v];S.edit=false}else if(k==="cur")S.cur=v;if(k==="net")S.net=v;if(k==="method")S.method=v;document.querySelectorAll(".opt").forEach(function(o){o.classList.toggle("on",o.dataset.v===v)});Q("#bar").innerHTML=barFor(s)}
+function barFor(s){if(s==="cur")return'<button class="btn" data-a="next">أكمل '+CB[S.cur]+"</button>";if(s==="net")return S.net?'<button class="btn" data-a="next">أكمل بشبكة '+S.net+"</button>":'<button class="btn" disabled>اختر الشبكة</button>';if(s==="method")return S.method?'<button class="btn" data-a="next">أكمل عبر '+E(S.method)+"</button>":'<button class="btn" disabled>اختر طريقة الاستلام</button>';return NX}
 function opts(list,k,sel,sub){return list.map(function(v){return'<button class="opt'+(v===sel?" on":"")+'" data-a="pick" data-k="'+k+'" data-v="'+v+'"><span class="r"></span><span class="t">'+(sub&&sub[v]?sub[v]:v)+"</span>"+(sub?"<small>"+v+"</small>":"")+"</button>"}).join("")}
 function head(s){var i=F.indexOf(s);return'<div class="top"><button class="ico" data-a="back" aria-label="رجوع">→</button><button class="lnk" data-a="go" data-v="support">الدعم</button></div><div class="prog"><i style="width:'+Math.round((i+1)/9*100)+'%"></i></div>'}
-var NX='<button class="btn" data-a="next">التالي</button>';
+var NX='<button class="btn" data-a="next">أكمل</button>';
 function render(s){
  var h="",b="";
  if(s==="home"){h='<div class="top"><span class="logo">FluxPay</span><button class="lnk" data-a="go" data-v="support">الدعم</button></div><div class="scr"><h1>بيع USDT<br>واستلم ثمنه بعملتك</h1><p class="lead">ترسل USDT، وتستلم المبلغ بالدولار أو الشيقل أو الدينار أو الجنيه أو الريال، على المحفظة أو البنك اللي بتختاره.</p><ol class="how"><li>اكتب المبلغ</li><li>اختر العملة والشبكة وطريقة الاستلام</li><li>أرسل USDT وارفع صورة الإرسال</li></ol><p class="fine">العمولة 0.5% ضمن السعر · الحد الأدنى 100 USDT</p><p class="fine">العملات الرقمية تنطوي على مخاطر، وتحويلات البلوكتشين لا يمكن التراجع عنها بعد إرسالها.</p></div>';b='<button class="btn" data-a="go" data-v="amount">ابدأ الطلب</button>'}
@@ -117,9 +120,9 @@ function render(s){
  else{
   h=s==="done"?'<div class="top"><span class="logo">FluxPay</span></div>':head(s);h+='<div class="scr">';
   if(s==="amount"){h+='<h2>كم USDT بدك تبيع؟</h2><p class="hint">الحد الأدنى 100 USDT، وما في حد أعلى.</p><input id="amt" class="in big" inputmode="decimal" autocomplete="off" placeholder="0" value="'+E(S.amt)+'"><div class="unit">USDT</div><p class="err" id="err"></p>';b=NX}
-  else if(s==="cur")h+='<h2>بأي عملة بدك تستلم؟</h2><p class="hint">اختر عملة بلدك.</p>'+opts(Object.keys(RATES),"cur",S.cur,CN);
-  else if(s==="net")h+='<h2>على أي شبكة بدك ترسل؟</h2><p class="hint">اختر الشبكة اللي بتدعمها محفظتك.</p>'+opts(Object.keys(NET),"net",S.net,NET);
-  else if(s==="method")h+='<h2>كيف بدك تستلم؟</h2><p class="hint">طرق الاستلام المتاحة بـ'+CN[S.cur]+".</p>"+opts(M[S.cur],"method",S.method);
+  else if(s==="cur"){h+='<h2>بأي عملة بدك تستلم؟</h2><p class="hint">اختر عملة بلدك.</p>'+opts(Object.keys(RATES),"cur",S.cur,CN);b=barFor(s)}
+  else if(s==="net"){h+='<h2>على أي شبكة بدك ترسل؟</h2><p class="hint">اختر الشبكة اللي بتدعمها محفظتك. الإرسال على شبكة غلط قد يضيّع المبلغ.</p>'+opts(Object.keys(NET),"net",S.net,NET);b=barFor(s)}
+  else if(s==="method"){h+='<h2>كيف بدك تستلم؟</h2><p class="hint">طرق الاستلام المتاحة بـ'+CN[S.cur]+".</p>"+opts(M[S.cur],"method",S.method);b=barFor(s)}
   else if(s==="name"){h+='<h2>اسمك الكامل</h2><p class="hint">الاسم اللي رح نحوّل عليه.</p><input id="nm" class="in" autocomplete="name" value="'+E(S.name)+'"><p class="err" id="err"></p>';b=NX}
   else if(s==="acct"){h+="<h2>بيانات الاستلام</h2><p class=\"hint\">"+lab()+" على "+E(S.method)+'.</p><input id="ac" class="in" autocomplete="off" value="'+E(S.acct)+'"><p class="err" id="err"></p>';b=NX}
   else if(s==="wa"){h+='<h2>رقم واتساب الخاص بك</h2><p class="hint">نتواصل معك فيه إذا صارت أي مشكلة. '+(S.cur==="USD"?"اكتب رمز دولتك ثم رقمك.":"اختر رمز دولتك أو اكتبه، ثم رقمك.")+'</p><div class="wa"><input id="cc" class="in" inputmode="tel" autocomplete="off"'+(S.cur==="USD"?"":' list="ccl"')+' value="'+E(S.cc)+'"><input id="wa" class="in" inputmode="tel" autocomplete="tel" placeholder="رقم الواتساب" value="'+E(S.wa)+'"></div>'+(S.cur==="USD"?"":'<datalist id="ccl">'+CT.split(",").map(function(x){var p=x.split(":");return'<option value="+'+p[1]+'">'+p[0]+"</option>"}).join("")+"</datalist>")+'<p class="err" id="err"></p>';b=NX}
