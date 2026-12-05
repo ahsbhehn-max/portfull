@@ -77,7 +77,7 @@ details p{color:var(--mut);margin-top:8px;font-size:16px}
 <script>
 (function(){
 var Q=function(s){return document.querySelector(s)};
-var RATES={USD:1,ILS:3.33,JOD:0.71,EGP:51,SAR:3.75},FEE=0.005,MIN=100;
+var RATES={USD:1,ILS:3.29,JOD:0.709,EGP:53.9,SAR:3.75},FEE=0.005,MIN=100;
 var CN={USD:"دولار أمريكي",ILS:"شيقل",JOD:"دينار أردني",EGP:"جنيه مصري",SAR:"ريال سعودي"};
 var CC={USD:"+",ILS:"+970",JOD:"+962",EGP:"+20",SAR:"+966"};
 var BANK="تحويل بنكي";
@@ -109,6 +109,7 @@ function chk(s){if(s==="amount"&&!(amt()>=MIN&&isFinite(amt())))return"الحد 
 function next(){var s=cur(),m=chk(s);if(m){var e=Q("#err");if(e)e.textContent=m;return}if(S.edit){S.edit=false;go("review");return}go(F[F.indexOf(s)+1])}
 function back(){var s=cur();if(S.edit){S.edit=false;go("review");return}var i=F.indexOf(s);go(i>0?F[i-1]:"home")}
 function pick(k,v){var s=cur();if(k==="cur"&&v!==S.cur){S.cur=v;S.method="";S.cc=CC[v];S.edit=false}else if(k==="cur")S.cur=v;if(k==="net")S.net=v;if(k==="method")S.method=v;document.querySelectorAll(".opt").forEach(function(o){o.classList.toggle("on",o.dataset.v===v)});Q("#bar").innerHTML=barFor(s)}
+function sendBar(){return S.proof?'<button class="btn" data-a="send">أرسلت المبلغ، أرسل الطلب</button>':'<button class="btn" disabled>ارفع صورة الإرسال أولًا</button>'}
 function barFor(s){if(s==="cur")return'<button class="btn" data-a="next">أكمل '+CB[S.cur]+"</button>";if(s==="net")return S.net?'<button class="btn" data-a="next">أكمل بشبكة '+S.net+"</button>":'<button class="btn" disabled>اختر الشبكة</button>';if(s==="method")return S.method?'<button class="btn" data-a="next">أكمل عبر '+E(S.method)+"</button>":'<button class="btn" disabled>اختر طريقة الاستلام</button>';return NX}
 function opts(list,k,sel,sub){return list.map(function(v){return'<button class="opt'+(v===sel?" on":"")+'" data-a="pick" data-k="'+k+'" data-v="'+v+'"><span class="r"></span><span class="t">'+(sub&&sub[v]?sub[v]:v)+"</span>"+(sub?"<small>"+v+"</small>":"")+"</button>"}).join("")}
 function head(s){var i=F.indexOf(s);return'<div class="top"><button class="ico" data-a="back" aria-label="رجوع">→</button><button class="lnk" data-a="go" data-v="support">الدعم</button></div><div class="prog"><i style="width:'+Math.round((i+1)/9*100)+'%"></i></div>'}
@@ -128,14 +129,13 @@ function render(s){
   else if(s==="wa"){h+='<h2>رقم واتساب الخاص بك</h2><p class="hint">نتواصل معك فيه إذا صارت أي مشكلة. '+(S.cur==="USD"?"اكتب رمز دولتك ثم رقمك.":"اختر رمز دولتك أو اكتبه، ثم رقمك.")+'</p><div class="wa"><input id="cc" class="in" inputmode="tel" autocomplete="off"'+(S.cur==="USD"?"":' list="ccl"')+' value="'+E(S.cc)+'"><input id="wa" class="in" inputmode="tel" autocomplete="tel" placeholder="رقم الواتساب" value="'+E(S.wa)+'"></div>'+(S.cur==="USD"?"":'<datalist id="ccl">'+CT.split(",").map(function(x){var p=x.split(":");return'<option value="+'+p[1]+'">'+p[0]+"</option>"}).join("")+"</datalist>")+'<p class="err" id="err"></p>';b=NX}
   else if(s==="review"){h+="<h2>راجع طلبك</h2><p class=\"hint\">اضغط على أي سطر لتعدّله.</p>"+kv(true);b='<button class="btn" data-a="confirm">تأكيد الطلب</button>'}
   else if(s==="send"){h+='<h2>أرسل <span dir="ltr">'+fmt(amt())+" USDT</span></h2><p class=\"hint\">على شبكة "+S.net+" ("+NET[S.net]+') إلى هذا العنوان:</p><div class="addr">'+ADDR[S.net]+'</div><button class="btn ghost sm" data-a="copy">نسخ العنوان</button><p class="note">أرسل على الشبكة المحددة فقط. الإرسال على شبكة مختلفة قد يؤدي إلى فقدان المبلغ.</p><p class="note">بعد تحويل المبلغ، سيتم تأكيد طلبك خلال ساعة.</p>';
-   if(S.sent){h+='<h2 style="margin-top:26px">صورة الإرسال</h2><p class="hint">أرفق لقطة شاشة التحويل.</p><label class="drop" for="pf">اختر صورة</label><input id="pf" type="file" accept="image/*" hidden><img id="pv" alt="" hidden><p class="hint" id="pn"></p><p class="err" id="err"></p>';b='<button class="btn" data-a="send">إرسال الطلب</button>'}
-   else b='<button class="btn" data-a="sent">أرسلت المبلغ</button>'}
+   h+='<h2 style="margin-top:26px">صورة الإرسال</h2><p class="hint">بعد التحويل، أرفق لقطة شاشة الإرسال.</p><label class="drop" for="pf">اختر صورة</label><input id="pf" type="file" accept="image/*" hidden><img id="pv" alt="" hidden><p class="hint" id="pn"></p><p class="err" id="err"></p>';b=sendBar()}
   else if(s==="done"){h+='<div class="ok">✓</div><h2>تم استلام طلبك</h2><p class="hint">رقم طلبك</p><div class="oid">'+S.id+"</div>"+kv(false)+'<p class="note">سيتم تأكيد طلبك خلال ساعة.</p>';b='<a class="btn ghost" href="'+TG+'" target="_blank" rel="noopener noreferrer">التواصل مع الدعم</a><button class="btn" data-a="again">طلب جديد</button>'}
   h+="</div>"}
  Q("#app").innerHTML=h;Q("#bar").innerHTML=b;window.scrollTo(0,0);
  if(S.proof&&Q("#pv")){Q("#pv").src=URL.createObjectURL(S.proof);Q("#pv").hidden=false;Q("#pn").textContent=S.proof.name}
  var i=Q(".in");if(i&&s!=="wa")setTimeout(function(){i.focus()},60)}
-function setProof(f){var e=Q("#err");if(!f)return;if(f.type.indexOf("image/")!==0||f.size>1e7){e.textContent="اختر صورة بحجم أقل من 10 ميغابايت.";return}S.proof=f;e.textContent="";Q("#pv").src=URL.createObjectURL(f);Q("#pv").hidden=false;Q("#pn").textContent=f.name}
+function setProof(f){var e=Q("#err");if(!f)return;if(f.type.indexOf("image/")!==0||f.size>1e7){e.textContent="اختر صورة بحجم أقل من 10 ميغابايت.";return}S.proof=f;e.textContent="";Q("#bar").innerHTML=sendBar();Q("#pv").src=URL.createObjectURL(f);Q("#pv").hidden=false;Q("#pn").textContent=f.name}
 function send(){var e=Q("#err"),b=Q("[data-a=send]");if(!S.proof){e.textContent="اختر صورة الإرسال أولًا.";return}
  if(!API){try{navigator.clipboard.writeText(txt())}catch(x){}window.open(TG,"_blank","noopener");e.textContent="نسخنا تفاصيل الطلب. الصقها في محادثة تيليجرام وأرفق صورة الإرسال.";return}
  b.disabled=true;e.textContent="جاري الإرسال…";var fd=new FormData();fd.append("order",txt());fd.append("photo",S.proof,S.proof.name||"proof.jpg");
